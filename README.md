@@ -6,7 +6,7 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 ## Live Links & Repositories
 - **API Server (Render):** `https://gridwatch-gh-backend-fyly.onrender.com/api`
 - **Server Health Check:** `https://gridwatch-gh-backend-fyly.onrender.com/api/health`
-- **Backend Code (GitHub):** `https://github.com/<dalkeithtagoe>/<gridwatch-gh-backend>`
+- **Backend Code (GitHub):** `https://github.com/dalkeithtagoe/gridwatch-gh-backend.git`
 
 ## Test Login Details
 - **Admin Login:** Username: `admin@gridwatch.gh` | Password: `admin123`
