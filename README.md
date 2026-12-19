@@ -37,6 +37,6 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 | :--- | :--- | :--- |
 | Chat / Code Assistant | Password hashing (`scrypt`) and keeping new sign-ups as regular users | Tested login, sign-up, and password reset against the database |
 | Chat / Code Assistant | Database table setup, safe SQL queries, and error handling | Verified the Render database connection, health check, and report/bookmark routes |
-| Chat / Code Assistant | Admin permission checks and README formatting | Tested that non-admin requests are blocked and replaced all placeholder links |
+| Chat / Code Assistant | Admin permission checks and README formatting | Tested that non-admin requests are blocked and customizing README template |
 
 **Personal Reflection:** Scrambling passwords with `scrypt` and defaulting new accounts to regular users kept the server simple while preventing accidental admin access. I also verified the database connection and automatic table setup so the app starts cleanly on Render.
