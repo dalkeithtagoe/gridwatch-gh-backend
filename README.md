@@ -30,7 +30,7 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 2. Paste your PostgreSQL `DATABASE_URL` (plus `PORT=3000` if local) into your .env file.
 3. Start the server:
    ```bash
-   node server.js
+   node server.js or npm start
    ```
 
 ## AI Accountability & Attribution Log
