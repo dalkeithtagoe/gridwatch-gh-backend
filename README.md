@@ -4,10 +4,9 @@
 This is the behind-the-scenes server for GridWatch GH. It receives requests from the website, checks user logins, saves accounts and power reports in a PostgreSQL database, counts confirmations, stores bookmarked tips, and restricts admin actions like verifying reports or posting warnings.
 
 ## Live Links & Repositories
-- **API Server (Render):** `https://<your-render-service>.onrender.com/api`
-- **Server Health Check:** `https://<your-render-service>.onrender.com/api/health`
-- **Website (GitHub Pages):** `https://<your-username>.github.io/<frontend-repo-name>/`
-- **Backend Code (GitHub):** `https://github.com/<your-username>/<backend-repo-name>`
+- **API Server (Render):** `https://gridwatch-gh-backend-fyly.onrender.com/api`
+- **Server Health Check:** `https://gridwatch-gh-backend-fyly.onrender.com/api/health`
+- **Backend Code (GitHub):** `https://github.com/<dalkeithtagoe>/<gridwatch-gh-backend>`
 
 ## Test Login Details
 - **Admin Login:** Username: `admin@gridwatch.gh` | Password: `admin123`
