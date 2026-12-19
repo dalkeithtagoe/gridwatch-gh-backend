@@ -8,7 +8,6 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 - **Server Health Check:** `https://<your-render-service>.onrender.com/api/health`
 - **Website (GitHub Pages):** `https://<your-username>.github.io/<frontend-repo-name>/`
 - **Backend Code (GitHub):** `https://github.com/<your-username>/<backend-repo-name>`
-- **Frontend Code (GitHub):** `https://github.com/<your-username>/<frontend-repo-name>`
 
 ## Test Login Details
 - **Admin Login:** Username: `admin@gridwatch.gh` | Password: `admin123`
