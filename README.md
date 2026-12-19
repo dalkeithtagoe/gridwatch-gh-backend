@@ -1,4 +1,3 @@
-# gridwatch-gh-backend
 # GridWatch GH — Backend
 
 ## What This Project Does
