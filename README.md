@@ -13,12 +13,12 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 - **Regular User Login:** Register through the API/website (or use `testuser@example.com` | `password123` if already in the database).
 
 ## Feature Checklist
-- Account sign-up, login, password reset, profile updates, and password changes
-- Scrambled (hashed) passwords so raw passwords are not stored in plain text
-- Saving, searching, sorting, and confirming power outage reports
-- Saving bookmarked tips and listing official warnings
-- Admin-only checks before viewing stats, verifying/deleting reports, or saving warnings
-- Automatic database table setup and health check routes for hosting
+- ✅Account sign-up, login, password reset, profile updates, and password changes
+- ✅Scrambled (hashed) passwords so raw passwords are not stored in plain text
+- ✅Saving, searching, sorting, and confirming power outage reports
+- ✅Saving bookmarked tips and listing official warnings
+- ✅Admin-only checks before viewing stats, verifying/deleting reports, or saving warnings
+- ✅Automatic database table setup and health check routes for hosting
 
 ## How to Run on Your Computer
 1. Open the backend folder and install packages:
@@ -38,4 +38,4 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 | Chat / Code Assistant | Database table setup, safe SQL queries, and error handling | Verified the Render database connection, health check, and report/bookmark routes |
 | Chat / Code Assistant | Admin permission checks and README formatting | Tested that non-admin requests are blocked and customizing README template |
 
-**Personal Reflection:** Scrambling passwords with `scrypt` and defaulting new accounts to regular users kept the server simple while preventing accidental admin access. I also verified the database connection and automatic table setup so the app starts cleanly on Render.
+**Personal Reflection:** Scrambling passwords with `scrypt` and defaulting new accounts to regular users kept the server simple while preventing accidental admin access. I also verified the database connection and automatic table setup so the app starts cleanly on Render. I also tested the connection between my website and database by ensuring that user records that were posted or entered on the website were successfully stored in the database
