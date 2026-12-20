@@ -31,6 +31,14 @@ function createApp(pool = createPool()) {
     }
   }
 
+   // Check whether API is running successfully
+  app.get("/api", (req, res) => {
+    res.json({
+        message: "GridWatch API is running successfully",
+        status: "OK"
+    });
+});
+
   // Health & DB check
   app.get("/api/health", async (_req, res) => {
     try {
@@ -62,13 +70,7 @@ function createApp(pool = createPool()) {
     }
   });
 
-  // Check whether API is running successfully
-  app.get("/api", (req, res) => {
-    res.json({
-        message: "GridWatch API is running successfully",
-        status: "OK"
-    });
-});
+ 
 
   // Register
   app.post("/api/register", async (req, res) => {
