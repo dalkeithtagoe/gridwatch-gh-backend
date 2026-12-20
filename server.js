@@ -208,9 +208,9 @@ function createApp(pool = createPool()) {
     });
   });
 
-  // Advisories: get all
+  // Advisories: get all in placement order
   app.get("/api/advisories", async (_req, res) => {
-    const result = await pool.query("SELECT id, title, content FROM advisories ORDER BY id DESC");
+    const result = await pool.query("SELECT id, title, content FROM advisories ORDER BY id ASC");
     res.json(result.rows);
   });
 
