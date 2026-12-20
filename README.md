@@ -34,8 +34,8 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 ## AI Accountability & Attribution Log
 | AI Tool | What It Helped With | What I Checked or Changed |
 | :--- | :--- | :--- |
-| Claude Code / GitHub Copilot| Password hashing (`scrypt`) and keeping new sign-ups as regular users | Tested login, sign-up, and password reset against the database |
-| Claude Code / GitHub Copilot| Database table setup, safe SQL queries, and error handling | Verified the Render database connection, health check, and report/bookmark routes |
-| Claude Code / Git Copilot | Admin permission checks and README formatting | Tested that non-admin requests are blocked and customizing README template |
+| Claude Code / Gemini| Password hashing (`scrypt`) and keeping new sign-ups as regular users | Tested login, sign-up, and password reset against the database |
+| Claude Code / Gemini| Database table setup, safe SQL queries, and error handling | Verified the Render database connection, health check, and report/bookmark routes |
+| Claude Code / Gemini | Admin permission checks and README formatting | Tested that non-admin requests are blocked and customizing README template |
 
 **Personal Reflection:** Scrambling passwords with `scrypt` and defaulting new accounts to regular users kept the server simple while preventing accidental admin access. I also verified the database connection and automatic table setup so the app starts cleanly on Render. I also tested the connection between my website and database by ensuring that user records that were posted or entered on the website were successfully stored in the database through the use of select querries such as (SELECT * FROM REPORTS).
