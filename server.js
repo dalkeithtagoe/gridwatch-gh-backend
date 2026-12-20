@@ -31,13 +31,13 @@ function createApp(pool = createPool()) {
     }
   }
 
-   // Check whether API is running successfully
-  app.get("/api", (req, res) => {
+  // Check whether API is running successfully
+  app.get("/api", (_req, res) => {
     res.json({
-        message: "GridWatch API is running successfully",
-        status: "OK"
+      message: "GridWatch API is running successfully",
+      status: "OK",
     });
-});
+  });
 
   // Health & DB check
   app.get("/api/health", async (_req, res) => {
@@ -69,8 +69,6 @@ function createApp(pool = createPool()) {
       });
     }
   });
-
- 
 
   // Register
   app.post("/api/register", async (req, res) => {
@@ -233,23 +231,46 @@ function createApp(pool = createPool()) {
     res.status(201).json(created.rows[0]);
   });
 
+  // Advisories: delete
+  app.delete("/api/advisories/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).json({ error: "Invalid advisory id." });
+    }
+    const deleted = await pool.query("DELETE FROM advisories WHERE id = $1 RETURNING id", [id]);
+    if (deleted.rows.length === 0) {
+      return res.status(404).json({ error: "Advisory not found." });
+    }
+    res.json({ deleted: true, id: deleted.rows[0].id });
+  });
+
   // Bookmarks: get & toggle for a user
   app.get("/api/bookmarks", async (req, res) => {
     const result = await pool.query(
       `SELECT t.title FROM bookmarks b
        JOIN users u ON u.id = b.user_id
        JOIN tips t ON t.id = b.tip_id
-       WHERE u.email = $1`,
-      [req.query.email || ""]
+       WHERE LOWER(u.email) = LOWER($1)`,
+      [String(req.query.email || "").trim()]
     );
     res.json(result.rows.map((r) => r.title));
   });
 
   app.post("/api/bookmarks/toggle", async (req, res) => {
-    const { email, title } = req.body;
-    const user = await pool.query("SELECT id FROM users WHERE email = $1", [email]);
-    const tip = await pool.query("SELECT id FROM tips WHERE title = $1", [title]);
-    if (!user.rows[0] || !tip.rows[0]) return res.json([]);
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const title = String(req.body.title || "").trim();
+    if (!email || !title) return res.json([]);
+
+    const user = await pool.query("SELECT id FROM users WHERE LOWER(email) = $1", [email]);
+    if (!user.rows[0]) return res.json([]);
+
+    let tip = await pool.query("SELECT id FROM tips WHERE LOWER(title) = LOWER($1)", [title]);
+    if (!tip.rows[0]) {
+      tip = await pool.query(
+        "INSERT INTO tips (title, category) VALUES ($1, $2) RETURNING id",
+        [title, "General"]
+      );
+    }
 
     const userId = user.rows[0].id;
     const tipId = tip.rows[0].id;
@@ -266,7 +287,7 @@ function createApp(pool = createPool()) {
     }
 
     const all = await pool.query(
-      `SELECT t.title FROM bookmarks b JOIN tips t ON t.id = b.tip_id WHERE b.user_id = $1`,
+      "SELECT t.title FROM bookmarks b JOIN tips t ON t.id = b.tip_id WHERE b.user_id = $1",
       [userId]
     );
     res.json(all.rows.map((r) => r.title));
