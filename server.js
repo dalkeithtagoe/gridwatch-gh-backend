@@ -62,6 +62,14 @@ function createApp(pool = createPool()) {
     }
   });
 
+  // Check whether API is running successfully
+  app.get("/api", (req, res) => {
+    res.json({
+        message: "GridWatch API is running successfully",
+        status: "OK"
+    });
+});
+
   // Register
   app.post("/api/register", async (req, res) => {
     const { name, email, password, location, backup } = req.body;
