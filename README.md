@@ -26,7 +26,7 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
    ```bash
    npm install
    ```
-2. Paste your PostgreSQL `DATABASE_URL` link (plus `PORT=3000` if local) into your .env file.
+2. Paste your PostgreSQL DATABASE_URL=postgresql://YOUR_USERNAME:YOUR_PASSWORD@YOUR_HOST/YOUR_DATABASE_NAME (plus `PORT=3000` if local) into your .env file.
 3. Start the server:
    ```bash
    node server.js or npm start
