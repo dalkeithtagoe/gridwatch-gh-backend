@@ -1,7 +1,7 @@
 # GridWatch GH — Backend
 
 ## Project Overview
-This is the behind-the-scenes server for GridWatch GH. It receives requests from the website, checks user logins, saves accounts and power reports in a PostgreSQL database, counts confirmations, stores bookmarked tips, and restricts admin actions like verifying reports or posting warnings.
+This is the behind-the-scenes server for GridWatch GH. It receives requests from the website, checks user logins, saves, edits and removes advisories, saves accounts and power reports in a PostgreSQL database, counts confirmations, stores bookmarked tips, and restricts admin actions like verifying reports or posting warnings.
 
 ## Live Links & Repositories
 - **API Server (Render):** `https://gridwatch-gh-backend-fyly.onrender.com/api`
