@@ -10,7 +10,7 @@ This is the behind-the-scenes server for GridWatch GH. It receives requests from
 
 ## Test Login Details
 - **Admin Login:** Username: `admin@gridwatch.gh` | Password: `admin123`
-- **Regular User Login:** Register through the API/website (or use `testuser@example.com` | `password123` if already in the database).
+- **Regular User Login:** Register through the API/website.
 
 ## Feature Checklist
 - ✅ Account sign-up, login, password reset, profile updates, and password changes
